@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-152025-5B97-mathar-a386830-recurrence-d-finiteness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every $n\\in\\mathbb N$ with $n\\ge 0$, define\n\n$$a(n)=\\sum_{k=0}^{n}3^k\\,2^{n-k}\\binom{3n+1}{k}\\binom{3n-k}{n-k}.$$\n\nProve that for every natural number $n\\ge 2$, the sequence satisfies the integer recurrence\n\n$$8n(2n-3)a(n)+6(-108n^2+207n-80)a(n-1)+405(3n-2)(3n-4)a(n-2)=0.$$\n\nProve also that the ordinary formal generating series $A(X)=\\sum_{n\\ge 0}a(n)X^n\\in\\mathbb{Q}[[X]]$ is D-finite. In other words, there are a natural number $r$ and polynomials $p_0,\\ldots,p_r\\in\\mathbb{Q}[X]$, at least one of which is nonzero, such that\n\n$$\\sum_{j=0}^{r}p_j(X)\\,A^{(j)}(X)=0.$$",
+          "title": "Mathar’s recurrence and D-finiteness conjecture for OEIS A386830",
+          "value": "The recurrence determines all terms from the first two values. D-finiteness provides a homogeneous polynomial-coefficient differential equation for the entire ordinary formal series."
+        },
+        "zh": {
+          "statement": "对每个自然数 $n$（包括 $0$），定义\n\n$$a(n)=\\sum_{k=0}^{n}3^k\\,2^{n-k}\\binom{3n+1}{k}\\binom{3n-k}{n-k}.$$\n\n证明对所有自然数 $n\\ge 2$，该数列满足整数递推式\n\n$$8n(2n-3)a(n)+6(-108n^2+207n-80)a(n-1)+405(3n-2)(3n-4)a(n-2)=0.$$\n\n再证明普通形式生成级数 $A(X)=\\sum_{n\\ge 0}a(n)X^n\\in\\mathbb{Q}[[X]]$ 是 D-有限的。也就是说，存在自然数 $r$ 以及多项式 $p_0,\\ldots,p_r\\in\\mathbb{Q}[X]$，其中至少一个非零，且满足\n\n$$\\sum_{j=0}^{r}p_j(X)\\,A^{(j)}(X)=0.$$",
+          "title": "Mathar 关于 OEIS A386830 的递推与 D-有限性猜想",
+          "value": "该递推式可由前两项确定数列各项。D-有限性给出一个由整个普通形式生成级数满足的齐次多项式系数微分方程。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. J. Mathar"
+        ],
+        "locator": "OEIS A386830, revision 10, FORMULA, Mathar’s entry dated August 19, 2025, beginning “Conjecture D-finite with recurrence”. NAME defines the sum and OFFSET gives the starting index.",
+        "path": "README.md",
+        "prior_credit": "Seiichi Manyama entered the sequence and defining sum. R. J. Mathar proposed the recurrence and D-finiteness in 2025. The later OEIS entry links Mathar’s 2026 recurrence derivation. Trureturing’s fixed theorem D5.S3.ArithSums.MatharA386830.result proves the exact recurrence from index 2 and ordinary formal D-finiteness for the original sum.",
+        "revision": "87774eb33c24b3637970bc7b26eba1d371ecd6ef",
+        "sha256": "7dfbb5ab65f623ecaa70f6c71e9ce59ac84e5d48e4a0d90bcc93b30de30f6dcd"
+      },
+      "state": "preparing",
+      "target_digest": "5b0ee8997c2848ba353fb4016c390b11b4456a699c616a9281faf20195fd559a"
+    }
+  }
 }
