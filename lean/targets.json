@@ -24,6 +24,30 @@
           "value": "该递推式可由前两项确定数列各项。D-有限性给出一个由整个普通形式生成级数满足的齐次多项式系数微分方程。"
         }
       },
+      "review": {
+        "boundary_cases": "The sum starts at zero and includes k = n. At n = 2 the shifts reach indices one and zero. At differential index zero, the operator uses the identity iterate on the formal series.",
+        "correspondence": {
+          "conclusion": "The integer residual vanishes at every guarded index, and the same sequence’s ordinary formal series admits a homogeneous differential equation. The target connects these two positive conclusions by conjunction.",
+          "correspondence": "Finset.range (n + 1) realizes the closed summation interval. A bounded range likewise implements the polynomial list and the iterated formal derivative uses the same index as each polynomial.",
+          "definitions": "The first let binds the NAME sum as a function from naturals to integers. The second let builds the ordinary rational power series from the coefficientwise casts of precisely that function.",
+          "hypotheses": "The target quantifies over natural indices and guards the two backward shifts by 2 ≤ n. It requires no analytic hypothesis. The differential operator has rational polynomial coefficients and at least one nonzero coefficient in range.",
+          "reviewer": "site-review-CAzdUbx-OU5ZVGVwRwoXEsysDVQ6AftgSpvV90-1oyw",
+          "scope": "The exact endpoint comprises both clauses for A386830. The alternate OEIS sums, adjacent sequences and the minimum possible differential order are outside the stated obligations.",
+          "source_statement": "The archived quotation of the revision 10 FORMULA entry contains one conjecture with two obligations. NAME gives Manyama’s inclusive sum and OFFSET gives the initial index zero."
+        },
+        "dependencies": "The frozen Lean proposition uses Mathlib for finite sums, choose, casts, rational polynomials, formal series and differentiation. The proof citation is a later fixed Trureturing declaration.",
+        "domains": "Indices and binomial arguments are natural numbers. The sequence, polynomial expressions in the recurrence index and residual lie in the integers. The formal series and differential equation are over the rationals.",
+        "evidence": {
+          "audit_sha256": "41466b5fbf16dac92361ac225f4517b903ab4ae63185100a1e511ded5615fe9c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4f5f5ba2f15ab1d0a6e50d4173089799bae388ae318dc5e9ba42d63ad60bcb4a"
+        },
+        "nonvacuity": "The literal sum gives a(0) = 1 and the recurrence applies from index two onward. The operator witness must have a nonzero polynomial at a summed index, which excludes the zero polynomial list.",
+        "preparer": "site-publication-87774eb33c24b3637970bc7b26eba1d371ecd6ef",
+        "reviewer": "site-review-CAzdUbx-OU5ZVGVwRwoXEsysDVQ6AftgSpvV90-1oyw",
+        "source_sha256": "7dfbb5ab65f623ecaa70f6c71e9ce59ac84e5d48e4a0d90bcc93b30de30f6dcd",
+        "target_digest": "5b0ee8997c2848ba353fb4016c390b11b4456a699c616a9281faf20195fd559a"
+      },
       "source": {
         "authors": [
           "R. J. Mathar"
@@ -34,7 +58,7 @@
         "revision": "87774eb33c24b3637970bc7b26eba1d371ecd6ef",
         "sha256": "7dfbb5ab65f623ecaa70f6c71e9ce59ac84e5d48e4a0d90bcc93b30de30f6dcd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5b0ee8997c2848ba353fb4016c390b11b4456a699c616a9281faf20195fd559a"
     }
   }

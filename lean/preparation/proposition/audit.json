@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For k in range, k ≤ n ensures both n − k and 3n − k are nonnegative. At n = 2, the recurrence uses a(2), a(1) and a(0).",
+      "clause": "integer-recurrence",
+      "conclusion": "Lean has exactly the three signed coefficients and shifts from the quoted FORMULA entry, with the total equal to zero in the integers. This is the positive recurrence assertion.",
+      "definitions": "The four factors are 3 to the k, 2 to the n minus k, choose of 3n plus 1 and k, and choose of 3n minus k and n minus k. Both choose values are cast to the integers.",
+      "dependencies": "Mathlib Finset.range and Nat.choose implement the defining sum. Integer casts precede the coefficient arithmetic so that subtraction preserves all three signed polynomials.",
+      "hypotheses": "The sequence starts at zero. The lower guard is the nonnegative-backshift interpretation of the OEIS formula. The OEIS OFFSET pair has first entry zero and does not itself specify this guard.",
+      "nonvacuity": "At index two the guard holds and the leading coefficient is 16. At index zero the inclusive defining sum has a single summand and gives a(0) = 1.",
+      "quantifiers": "The definition covers every natural n including zero. The recurrence is universal for each natural n satisfying 2 ≤ n. The finite sum uses every k from zero through n.",
+      "scope_and_credit": "Manyama supplied the NAME definition and Mathar proposed the FORMULA recurrence. The first conjunct of Trureturing’s fixed result proves it for precisely that literal sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum includes j = 0, where the zero-fold iterate leaves A unchanged. It includes the last index r and imposes no minimum differential order.",
+      "clause": "ordinary-formal-d-finiteness",
+      "conclusion": "The sum of the polynomial multiples of the formal derivatives equals the zero power series. Equality covers every coefficient and matches the positive D-finiteness claim.",
+      "definitions": "PowerSeries.mk takes the rational cast of a(n) as the coefficient of X to the n. The formal derivative is iterated j times and the polynomial p j is coerced into the formal series ring.",
+      "dependencies": "The clause depends on the shared literal sequence, the rational coefficient map, the formal derivative and the polynomial embedding. It is conjoined with the recurrence in the frozen proposition.",
+      "hypotheses": "The equation concerns an ordinary formal series over the rationals and assumes no convergence. The nonzero test is imposed on a polynomial that appears in the displayed sum.",
+      "nonvacuity": "The constant coefficient of A is one and the zero polynomial list is excluded. The fixed proof provides r = 3 and uses p_0 = 3240 as a nonzero witness.",
+      "quantifiers": "There exist r in the naturals and polynomials for indices zero through r, with some polynomial in that range nonzero. A finite list extends to a total Lean family with zero values beyond r, and those extra values are never used.",
+      "scope_and_credit": "Mathar’s source wording is D-finite. The frozen text uses its standard ordinary-series meaning. The second conjunct of Trureturing’s fixed result proves that exact formulation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4f5f5ba2f15ab1d0a6e50d4173089799bae388ae318dc5e9ba42d63ad60bcb4a",
+  "repository": "lean4human/L4H-20261210-152025-5B97-mathar-a386830-recurrence-d-finiteness",
+  "reviewer_operation": "site-review-CAzdUbx-OU5ZVGVwRwoXEsysDVQ6AftgSpvV90-1oyw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A386830 revision 10, quoted in the archive, asks for the stated recurrence and D-finiteness. The frozen README records Manyama’s literal zero-based inclusive sum and spells out both obligations. The first Lean conjunct gives the same vanishing integer residual on the full valid shift domain and the second gives a genuine homogeneous equation for the whole ordinary formal series. The later snapshot lists alternative formulas and cross-references as background. The 2026 note is a later link and was not used as evidence of a complete solution.",
+  "source_digest": "7dfbb5ab65f623ecaa70f6c71e9ce59ac84e5d48e4a0d90bcc93b30de30f6dcd",
+  "target_id": "proposition"
+}

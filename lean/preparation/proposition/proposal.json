@@ -1,0 +1,81 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every $n\\in\\mathbb N$ with $n\\ge 0$, define\n\n$$a(n)=\\sum_{k=0}^{n}3^k\\,2^{n-k}\\binom{3n+1}{k}\\binom{3n-k}{n-k}.$$\n\nProve that for every natural number $n\\ge 2$, the sequence satisfies the integer recurrence\n\n$$8n(2n-3)a(n)+6(-108n^2+207n-80)a(n-1)+405(3n-2)(3n-4)a(n-2)=0.$$",
+      "id": "integer-recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  let a : ℕ → ℤ := fun n =>\n    ∑ k ∈ Finset.range (n + 1), (3 : ℤ) ^ k * 2 ^ (n - k) *\n      ((3 * n + 1).choose k : ℤ) * ((3 * n - k).choose (n - k) : ℤ)\n  let A : PowerSeries ℚ := PowerSeries.mk fun n => (a n : ℚ)\n  (∀ n : ℕ, 2 ≤ n →\n    8 * (n : ℤ) * (2 * (n : ℤ) - 3) * a n +\n      6 * (-108 * (n : ℤ) ^ 2 + 207 * (n : ℤ) - 80) * a (n - 1) +",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove also that the ordinary formal generating series $A(X)=\\sum_{n\\ge 0}a(n)X^n\\in\\mathbb{Q}[[X]]$ is D-finite. In other words, there are a natural number $r$ and polynomials $p_0,\\ldots,p_r\\in\\mathbb{Q}[X]$, at least one of which is nonzero, such that\n\n$$\\sum_{j=0}^{r}p_j(X)\\,A^{(j)}(X)=0.$$",
+      "id": "ordinary-formal-d-finiteness",
+      "lean_fragment": "      405 * (3 * (n : ℤ) - 2) * (3 * (n : ℤ) - 4) * a (n - 2) = 0) ∧\n  (∃ r : ℕ, ∃ p : ℕ → Polynomial ℚ,\n    (∃ j ∈ Finset.range (r + 1), p j ≠ 0) ∧\n      (∑ j ∈ Finset.range (r + 1), (p j : PowerSeries ℚ) *",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-87774eb33c24b3637970bc7b26eba1d371ecd6ef",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states both obligations for the literal inclusive binomial sum. It makes the natural-index guard explicit and expresses D-finiteness by a finite coefficient family with a nonzero member.",
+      "credit": "Seiichi Manyama entered the sequence and defining sum. R. J. Mathar posed the recurrence and D-finiteness in OEIS A386830 revision 10 on August 19, 2025. Trureturing supplied the fixed formal proof of both clauses. The later OEIS snapshot links Mathar’s 2026 note on the recurrence.",
+      "motivation": "The recurrence determines the sequence from its first two values. Formal D-finiteness describes the entire generating series by a homogeneous differential equation with rational polynomial coefficients.",
+      "statement": "For every $n\\in\\mathbb N$ with $n\\ge 0$, define\n\n$$a(n)=\\sum_{k=0}^{n}3^k\\,2^{n-k}\\binom{3n+1}{k}\\binom{3n-k}{n-k}.$$\n\nProve that for every natural number $n\\ge 2$, the sequence satisfies the integer recurrence\n\n$$8n(2n-3)a(n)+6(-108n^2+207n-80)a(n-1)+405(3n-2)(3n-4)a(n-2)=0.$$\n\nProve also that the ordinary formal generating series $A(X)=\\sum_{n\\ge 0}a(n)X^n\\in\\mathbb{Q}[[X]]$ is D-finite. In other words, there are a natural number $r$ and polynomials $p_0,\\ldots,p_r\\in\\mathbb{Q}[X]$, at least one of which is nonzero, such that\n\n$$\\sum_{j=0}^{r}p_j(X)\\,A^{(j)}(X)=0.$$",
+      "title": "Mathar’s recurrence and D-finiteness conjecture for OEIS A386830"
+    },
+    "zh": {
+      "contribution": "冻结目标直接使用含两端的原始二项式求和。它写明递推的下标范围，并用至少含一个非零多项式的有限系数族表达 D-有限性。",
+      "credit": "Seiichi Manyama 登记数列及其定义式。R. J. Mathar 于 2025 年 8 月 19 日在 OEIS A386830 第 10 版条目中提出递推和 D-有限性。Trureturing 的固定声明形式化证明了两项结论。后续 OEIS 快照链接了 Mathar 的 2026 年递推推导。",
+      "motivation": "给定前两项，递推式确定整个数列。D-有限性则用有理多项式系数的齐次微分方程描述整个普通形式生成级数。",
+      "statement": "对每个自然数 $n$（包括 $0$），定义\n\n$$a(n)=\\sum_{k=0}^{n}3^k\\,2^{n-k}\\binom{3n+1}{k}\\binom{3n-k}{n-k}.$$\n\n证明对所有自然数 $n\\ge 2$，该数列满足整数递推式\n\n$$8n(2n-3)a(n)+6(-108n^2+207n-80)a(n-1)+405(3n-2)(3n-4)a(n-2)=0.$$\n\n再证明普通形式生成级数 $A(X)=\\sum_{n\\ge 0}a(n)X^n\\in\\mathbb{Q}[[X]]$ 是 D-有限的。也就是说，存在自然数 $r$ 以及多项式 $p_0,\\ldots,p_r\\in\\mathbb{Q}[X]$，其中至少一个非零，且满足\n\n$$\\sum_{j=0}^{r}p_j(X)\\,A^{(j)}(X)=0.$$",
+      "title": "Mathar 关于 OEIS A386830 的递推与 D-有限性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-152025-5B97-mathar-a386830-recurrence-d-finiteness",
+  "review_scope": {
+    "boundary_cases": "The sum starts at zero and includes k = n. At n = 2 the shifts reach indices one and zero. At differential index zero, the operator uses the identity iterate on the formal series.",
+    "correspondence": {
+      "conclusion": "The integer residual vanishes at every guarded index, and the same sequence’s ordinary formal series admits a homogeneous differential equation. The target connects these two positive conclusions by conjunction.",
+      "correspondence": "Finset.range (n + 1) realizes the closed summation interval. A bounded range likewise implements the polynomial list and the iterated formal derivative uses the same index as each polynomial.",
+      "definitions": "The first let binds the NAME sum as a function from naturals to integers. The second let builds the ordinary rational power series from the coefficientwise casts of precisely that function.",
+      "hypotheses": "The target quantifies over natural indices and guards the two backward shifts by 2 ≤ n. It requires no analytic hypothesis. The differential operator has rational polynomial coefficients and at least one nonzero coefficient in range.",
+      "reviewer": "site-review-CAzdUbx-OU5ZVGVwRwoXEsysDVQ6AftgSpvV90-1oyw",
+      "scope": "The exact endpoint comprises both clauses for A386830. The alternate OEIS sums, adjacent sequences and the minimum possible differential order are outside the stated obligations.",
+      "source_statement": "The archived quotation of the revision 10 FORMULA entry contains one conjecture with two obligations. NAME gives Manyama’s inclusive sum and OFFSET gives the initial index zero."
+    },
+    "dependencies": "The frozen Lean proposition uses Mathlib for finite sums, choose, casts, rational polynomials, formal series and differentiation. The proof citation is a later fixed Trureturing declaration.",
+    "domains": "Indices and binomial arguments are natural numbers. The sequence, polynomial expressions in the recurrence index and residual lie in the integers. The formal series and differential equation are over the rationals.",
+    "nonvacuity": "The literal sum gives a(0) = 1 and the recurrence applies from index two onward. The operator witness must have a nonzero polynomial at a summed index, which excludes the zero polynomial list.",
+    "preparer": "site-publication-87774eb33c24b3637970bc7b26eba1d371ecd6ef",
+    "reviewer": "site-review-CAzdUbx-OU5ZVGVwRwoXEsysDVQ6AftgSpvV90-1oyw",
+    "source_sha256": "7dfbb5ab65f623ecaa70f6c71e9ce59ac84e5d48e4a0d90bcc93b30de30f6dcd",
+    "target_digest": "5b0ee8997c2848ba353fb4016c390b11b4456a699c616a9281faf20195fd559a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. J. Mathar"
+    ],
+    "locator": "OEIS A386830, revision 10, FORMULA, Mathar’s entry dated August 19, 2025, beginning “Conjecture D-finite with recurrence”. NAME defines the sum and OFFSET gives the starting index.",
+    "path": "README.md",
+    "prior_credit": "Seiichi Manyama entered the sequence and defining sum. R. J. Mathar proposed the recurrence and D-finiteness in 2025. The later OEIS entry links Mathar’s 2026 recurrence derivation. Trureturing’s fixed theorem D5.S3.ArithSums.MatharA386830.result proves the exact recurrence from index 2 and ordinary formal D-finiteness for the original sum.",
+    "revision": "87774eb33c24b3637970bc7b26eba1d371ecd6ef",
+    "sha256": "7dfbb5ab65f623ecaa70f6c71e9ce59ac84e5d48e4a0d90bcc93b30de30f6dcd"
+  },
+  "source_digest": "7dfbb5ab65f623ecaa70f6c71e9ce59ac84e5d48e4a0d90bcc93b30de30f6dcd",
+  "sources": {
+    "README.md": {
+      "sha256": "7dfbb5ab65f623ecaa70f6c71e9ce59ac84e5d48e4a0d90bcc93b30de30f6dcd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  let a : ℕ → ℤ := fun n =>\n    ∑ k ∈ Finset.range (n + 1), (3 : ℤ) ^ k * 2 ^ (n - k) *\n      ((3 * n + 1).choose k : ℤ) * ((3 * n - k).choose (n - k) : ℤ)\n  let A : PowerSeries ℚ := PowerSeries.mk fun n => (a n : ℚ)\n  (∀ n : ℕ, 2 ≤ n →\n    8 * (n : ℤ) * (2 * (n : ℤ) - 3) * a n +\n      6 * (-108 * (n : ℤ) ^ 2 + 207 * (n : ℤ) - 80) * a (n - 1) +\n      405 * (3 * (n : ℤ) - 2) * (3 * (n : ℤ) - 4) * a (n - 2) = 0) ∧\n  (∃ r : ℕ, ∃ p : ℕ → Polynomial ℚ,\n    (∃ j ∈ Finset.range (r + 1), p j ≠ 0) ∧\n      (∑ j ∈ Finset.range (r + 1), (p j : PowerSeries ℚ) *\n        (PowerSeries.derivative (R := ℚ))^[j] A) = 0)\n",
+    "state": "preparing",
+    "target_digest": "5b0ee8997c2848ba353fb4016c390b11b4456a699c616a9281faf20195fd559a"
+  },
+  "target_id": "proposition"
+}
